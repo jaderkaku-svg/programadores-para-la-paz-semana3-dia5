@@ -1,14 +1,13 @@
 const http = require("http")
 
 const puerto = 3000
-
 const servidor = http.createServer((request, response) => {
   console.log("Método recibido:", request.method)
   console.log("Ruta solicitada:", request.url)
 
   if (request.method === "GET" && request.url === "/") {
     response.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" })
-    response.write("Bienvenida comunidad. Este es el servidor de participación.")
+    response.write("Dios te bendiga comunudad, este el servidor de ideas.")
     response.end()
     return
   }
@@ -29,7 +28,7 @@ const servidor = http.createServer((request, response) => {
 
     request.on("end", () => {
       response.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" })
-      response.write("Propuesta recibida por el servidor: ")
+      response.write("el servidor a resivido su propuesta exitosamente: ")
       response.write(cuerpo)
       response.end()
     })
